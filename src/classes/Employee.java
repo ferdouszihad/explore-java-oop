@@ -1,14 +1,15 @@
 package classes;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 
 public class Employee {
     String name , designation;
     int id;
-
+   private ArrayList<Skill> skills;
     public Employee(){
-
+        this.skills=new ArrayList<>();
         this.display();
 
     }
@@ -17,6 +18,7 @@ public class Employee {
         this.name=name;
         this.id=id;
         this.designation=designation;
+        this.skills=new ArrayList<>();
         this.display();
 
     }
@@ -26,6 +28,7 @@ public class Employee {
         this.id=id;
         this.designation= "NOT INITIATED";
         this.display();
+        this.skills=new ArrayList<>();
 
     }
 
@@ -34,6 +37,7 @@ public class Employee {
         this.id=id;
         this.designation= "NOT INITIATED";
         this.display();
+        this.skills=new ArrayList<>();
 
     }
 
@@ -42,6 +46,7 @@ public class Employee {
         this.name="NOT INITIATED";
         this.designation= "NOT INITIATED";
         this.display();
+        this.skills=new ArrayList<>();
 
     }
 
@@ -65,4 +70,32 @@ public class Employee {
         System.out.println("Assigning Task to "+e.name+"-"+e.id);
         System.out.println("Task = "+task);
     }
+
+    public void addSkill(Skill s){
+        this.skills.add(s);
+        System.out.println(s.skill +" Added Successfully to Employee" + this.name+"-"+this.id);
+    }
+
+//
+//    public  ArrayList<Skill> getSkills() {
+//        return this.skills;
+//    }
+
+
+    public void showSkills(){
+        System.out.println("Skills of " + this.name + "-" + this.id + ":");
+
+        if (skills.isEmpty()) {
+            System.out.println("No skills added yet.");
+            return;
+        }
+
+        for(Skill s : skills){
+            System.out.println(s.skill);
+        }
+    }
+
+
+
+
 }
